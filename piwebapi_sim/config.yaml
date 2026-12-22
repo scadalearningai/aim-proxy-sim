@@ -1,0 +1,27 @@
+# PI Web API Simulator configuration
+server_name: PISRV01          # PI Data Archive name
+af_server_name: AFSRV01       # PI AF server name
+db_path: data/sim.db          # SQLite file (created on first run)
+seed_path: seed.yaml          # initial points / AF hierarchy
+
+auth:
+  enabled_schemes: [basic, negotiate, bearer]
+  anonymous: false            # true = requests without Authorization are allowed
+  csrf_protection: false      # true = non-GET Basic/Negotiate requests need X-Requested-With
+  users:
+    - {username: admin,  password: admin,  roles: [read, write]}
+    - {username: reader, password: reader, roles: [read]}
+  bearer:
+    static_tokens:
+      sim-static-token: admin
+    jwt_secret: change-me-piwebapi-simulator-secret-key
+    jwt_audience: piwebapi-sim
+    jwt_ttl_seconds: 3600
+    # Optional OIDC/JWKS settings for AVEVA AIM RS256 tokens (can also use PIWEBAPI_JWKS_URL / PIWEBAPI_JWT_ISSUER)
+    # jwks_url: http://localhost:8443/.well-known/openid-configuration/jwks
+    # jwt_issuer: http://localhost:8443
+  kerberos:
+    default_user: 'SIM\simuser'
+    roles: [read, write]
+    reject_tokens: []          # base64 tokens that must be rejected (test failure path)
+    ntlm_handshake: true       # answer NTLM Type1 with a Type2 challenge

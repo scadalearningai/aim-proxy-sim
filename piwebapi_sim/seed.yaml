@@ -1,0 +1,198 @@
+# Initial data for the PI Web API Simulator.
+# Data server and AF server names come from config.yaml (server_name / af_server_name).
+#
+# Point generator types:
+#   sine        amplitude, offset, period (s)
+#   ramp        min, max, period (s)
+#   random_walk base, amplitude, period (s)   smooth deterministic noise
+#   step        values: [...], period (s)
+#   digital     states: [...], period (s)     (point type Digital)
+points:
+  - {name: sinusoid,     type: Float32, units: "%",   descriptor: "12 Hour Sine Wave", interval: 60,
+     generator: {type: sine, amplitude: 50, offset: 50, period: 86400}}
+  - {name: cdt158,       type: Float32, units: degC,  descriptor: "Atmospheric Tower OH Vapor", interval: 30,
+     generator: {type: random_walk, base: 60, amplitude: 10, period: 600}}
+  - {name: ramp1,        type: Float32, units: m3/h,  descriptor: "Pump flow ramp", interval: 60,
+     generator: {type: ramp, min: 0, max: 100, period: 3600}}
+  - {name: step1,        type: Int32,   units: "",    descriptor: "Step setpoint", interval: 300,
+     generator: {type: step, values: [0, 25, 50, 75, 100], period: 900}}
+  - {name: pump_status,  type: Digital, units: "",    descriptor: "Pump run status", interval: 60,
+     generator: {type: digital, states: ["Off", "On"], period: 1800}}
+  - {name: batch_id,     type: String,  units: "",    descriptor: "Current batch", interval: 3600,
+     generator: {type: step, values: ["B-001", "B-002", "B-003"], period: 7200}}
+  - {name: Pump01.Speed, type: Float32, units: rpm,   descriptor: "Pump 01 speed", interval: 10,
+     generator: {type: random_walk, base: 1450, amplitude: 30, period: 300}}
+
+  # ---- Area1 ----------------------------------------------------------------
+  - {name: Tank01.Level,       type: Float32, units: "%",  descriptor: "Tank 01 level", interval: 60,
+     generator: {type: sine, amplitude: 30, offset: 55, period: 7200}}
+  - {name: Tank01.Temperature, type: Float32, units: degC, descriptor: "Tank 01 temperature", interval: 60,
+     generator: {type: random_walk, base: 35, amplitude: 3, period: 1800}}
+  - {name: Valve01.Position,   type: Float32, units: "%",  descriptor: "Valve 01 position", interval: 10,
+     generator: {type: random_walk, base: 50, amplitude: 20, period: 600}}
+  - {name: Valve01.Mode,       type: Digital, units: "",   descriptor: "Valve 01 control mode", interval: 300,
+     generator: {type: digital, states: ["Manual", "Auto"], period: 14400}}
+
+  # ---- Area2 ----------------------------------------------------------------
+  - {name: Pump02.Flow,   type: Float32, units: m3/h, descriptor: "Pump 02 flow", interval: 30,
+     generator: {type: random_walk, base: 80, amplitude: 8, period: 900}}
+  - {name: Pump02.Speed,  type: Float32, units: rpm,  descriptor: "Pump 02 speed", interval: 10,
+     generator: {type: random_walk, base: 2900, amplitude: 40, period: 300}}
+  - {name: Pump02.Status, type: Digital, units: "",   descriptor: "Pump 02 run status", interval: 60,
+     generator: {type: digital, states: ["Off", "On"], period: 3600}}
+  - {name: Compressor02.DischargePressure, type: Float32, units: bar,  descriptor: "Compressor 02 discharge pressure",
+     interval: 10, generator: {type: random_walk, base: 8, amplitude: 0.5, period: 600}}
+  - {name: Compressor02.Temperature,       type: Float32, units: degC, descriptor: "Compressor 02 discharge temperature",
+     interval: 30, generator: {type: random_walk, base: 85, amplitude: 5, period: 1200}}
+  - {name: Compressor02.Power,             type: Float32, units: kW,   descriptor: "Compressor 02 power",
+     interval: 30, generator: {type: random_walk, base: 110, amplitude: 15, period: 900}}
+  - {name: Compressor02.Status,            type: Digital, units: "",   descriptor: "Compressor 02 run status",
+     interval: 60, generator: {type: digital, states: ["Stopped", "Running"], period: 5400}}
+  - {name: HeatExchanger02.InletTemperature,  type: Float32, units: degC, descriptor: "HX 02 hot side inlet",
+     interval: 60, generator: {type: sine, amplitude: 5, offset: 120, period: 21600}}
+  - {name: HeatExchanger02.OutletTemperature, type: Float32, units: degC, descriptor: "HX 02 hot side outlet",
+     interval: 60, generator: {type: sine, amplitude: 4, offset: 70, period: 21600}}
+
+  # ---- Area3 ----------------------------------------------------------------
+  - {name: Pump03.Flow,   type: Float32, units: m3/h, descriptor: "Pump 03 flow", interval: 30,
+     generator: {type: random_walk, base: 40, amplitude: 5, period: 900}}
+  - {name: Pump03.Speed,  type: Float32, units: rpm,  descriptor: "Pump 03 speed", interval: 10,
+     generator: {type: random_walk, base: 1450, amplitude: 25, period: 300}}
+  - {name: Pump03.Status, type: Digital, units: "",   descriptor: "Pump 03 run status", interval: 60,
+     generator: {type: digital, states: ["Off", "On"], period: 2700}}
+  - {name: Boiler03.SteamPressure, type: Float32, units: bar,  descriptor: "Boiler 03 steam pressure", interval: 10,
+     generator: {type: random_walk, base: 12, amplitude: 0.8, period: 600}}
+  - {name: Boiler03.SteamFlow,     type: Float32, units: t/h,  descriptor: "Boiler 03 steam flow", interval: 30,
+     generator: {type: sine, amplitude: 4, offset: 15, period: 43200}}
+  - {name: Boiler03.DrumLevel,     type: Float32, units: "%",  descriptor: "Boiler 03 drum level", interval: 10,
+     generator: {type: random_walk, base: 50, amplitude: 6, period: 300}}
+  - {name: Boiler03.Status,        type: Digital, units: "",   descriptor: "Boiler 03 state", interval: 300,
+     generator: {type: digital, states: ["Off", "Standby", "Firing"], period: 10800}}
+  - {name: FlowMeter03.Flow,       type: Float32, units: m3/h, descriptor: "Flow meter 03 flow", interval: 10,
+     generator: {type: random_walk, base: 40, amplitude: 5, period: 900}}
+  - {name: FlowMeter03.Totalizer,  type: Float64, units: m3,   descriptor: "Flow meter 03 totalizer", interval: 60,
+     generator: {type: ramp, min: 0, max: 960, period: 86400}}
+
+databases:
+  - name: Plant
+    description: Demo plant
+    elements:
+      - name: Area1
+        description: Storage and transfer
+        elements:
+          - name: Pump01
+            description: Centrifugal pump
+            attributes:
+              - name: Flow
+                type: Double
+                units: m3/h
+                data_reference: PI Point
+                config_string: '\\PISRV01\ramp1'
+                attributes:
+                  - {name: Setpoint, type: Double, units: m3/h, value: 50}
+              - {name: Status, type: String, data_reference: PI Point, config_string: '\\PISRV01\pump_status'}
+              - {name: Speed, type: Double, units: rpm, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Speed;ReadOnly=True'}
+              - {name: Manufacturer, type: String, value: Grundfos}
+              - {name: RatedPower, type: Double, units: kW, value: 75}
+          - name: Tank01
+            description: Atmospheric storage tank
+            attributes:
+              - name: Level
+                type: Double
+                units: "%"
+                data_reference: PI Point
+                config_string: '\\%Server%\%Element%.Level'
+                attributes:
+                  - {name: HighLimit, type: Double, units: "%", value: 90}
+                  - {name: LowLimit, type: Double, units: "%", value: 10}
+              - {name: Temperature, type: Double, units: degC, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Temperature'}
+              - {name: Capacity, type: Double, units: m3, value: 500}
+              - {name: Material, type: String, value: Stainless Steel 316}
+          - name: Valve01
+            description: Tank outlet control valve
+            attributes:
+              - {name: Position, type: Double, units: "%", data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Position'}
+              - {name: Mode, type: String, data_reference: PI Point, config_string: '\\%Server%\%Element%.Mode'}
+              - {name: Size, type: String, value: DN100}
+              - {name: Manufacturer, type: String, value: Fisher}
+
+      - name: Area2
+        description: Utilities
+        elements:
+          - name: Pump02
+            description: Cooling water pump
+            attributes:
+              - {name: Flow, type: Double, units: m3/h, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Flow'}
+              - {name: Speed, type: Double, units: rpm, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Speed;ReadOnly=True'}
+              - {name: Status, type: String, data_reference: PI Point, config_string: '\\%Server%\%Element%.Status'}
+              - {name: Manufacturer, type: String, value: KSB}
+              - {name: RatedPower, type: Double, units: kW, value: 55}
+          - name: Compressor02
+            description: Instrument air compressor
+            attributes:
+              - name: DischargePressure
+                type: Double
+                units: bar
+                data_reference: PI Point
+                config_string: '\\%Server%\%Element%.DischargePressure'
+                attributes:
+                  - {name: Setpoint, type: Double, units: bar, value: 8}
+              - {name: Temperature, type: Double, units: degC, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Temperature'}
+              - {name: Power, type: Double, units: kW, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Power'}
+              - {name: Status, type: String, data_reference: PI Point, config_string: '\\%Server%\%Element%.Status'}
+              - {name: Manufacturer, type: String, value: Atlas Copco}
+              - {name: RatedPower, type: Double, units: kW, value: 132}
+          - name: HeatExchanger02
+            description: Shell and tube cooler
+            attributes:
+              - {name: InletTemperature, type: Double, units: degC, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.InletTemperature'}
+              - {name: OutletTemperature, type: Double, units: degC, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.OutletTemperature'}
+              - {name: HeatTransferArea, type: Double, units: m2, value: 120}
+              - {name: Type, type: String, value: Shell and Tube}
+
+      - name: Area3
+        description: Steam generation
+        elements:
+          - name: Pump03
+            description: Boiler feed water pump
+            attributes:
+              - {name: Flow, type: Double, units: m3/h, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Flow'}
+              - {name: Speed, type: Double, units: rpm, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Speed;ReadOnly=True'}
+              - {name: Status, type: String, data_reference: PI Point, config_string: '\\%Server%\%Element%.Status'}
+              - {name: Manufacturer, type: String, value: Ebara}
+              - {name: RatedPower, type: Double, units: kW, value: 30}
+          - name: Boiler03
+            description: Fire tube steam boiler
+            attributes:
+              - name: SteamPressure
+                type: Double
+                units: bar
+                data_reference: PI Point
+                config_string: '\\%Server%\%Element%.SteamPressure'
+                attributes:
+                  - {name: HighLimit, type: Double, units: bar, value: 15}
+              - {name: SteamFlow, type: Double, units: t/h, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.SteamFlow'}
+              - {name: DrumLevel, type: Double, units: "%", data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.DrumLevel'}
+              - {name: Status, type: String, data_reference: PI Point, config_string: '\\%Server%\%Element%.Status'}
+              - {name: Capacity, type: Double, units: t/h, value: 20}
+          - name: FlowMeter03
+            description: Steam condensate flow meter
+            attributes:
+              - {name: Flow, type: Double, units: m3/h, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Flow'}
+              - {name: Totalizer, type: Double, units: m3, data_reference: PI Point,
+                 config_string: '\\%Server%\%Element%.Totalizer'}
+              - {name: Type, type: String, value: Electromagnetic}

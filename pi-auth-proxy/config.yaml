@@ -1,0 +1,11 @@
+# Reverse Proxy configuration for Grafana -> PI Web API
+upstream_url: http://localhost:8445
+upstream_verify_ssl: false
+
+aim:
+  token_url: http://localhost:8443/connect/token
+  client_id: grafana-proxy
+  client_secret: grafana-proxy-secret
+  scope: piwebapi.read piwebapi.write
+  refresh_margin_seconds: 15
+  verify_ssl: false

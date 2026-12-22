@@ -1,0 +1,17 @@
+# AVEVA AIM Simulator configuration
+issuer: http://localhost:8443
+default_ttl_seconds: 60
+
+clients:
+  - client_id: grafana-proxy
+    client_secret: grafana-proxy-secret
+    subject: AIM\\grafana-proxy
+    audience: piwebapi-sim
+    allowed_scopes: [piwebapi.read, piwebapi.write]
+    roles: [read, write]
+  - client_id: grafana-reader
+    client_secret: grafana-reader-secret
+    subject: AIM\\grafana-reader
+    audience: piwebapi-sim
+    allowed_scopes: [piwebapi.read]
+    roles: [read]
