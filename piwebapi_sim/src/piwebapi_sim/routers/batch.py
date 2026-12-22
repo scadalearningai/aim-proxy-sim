@@ -140,7 +140,8 @@ async def batch(request: Request):
                 continue
             resource = _fill(str(spec.get("Resource", "")), values)
             parts = urlsplit(resource)
-            target = parts.path + (f"?{parts.query}" if parts.query else "")
+            norm_path = re.sub(r"/+", "/", parts.path)
+            target = norm_path + (f"?{parts.query}" if parts.query else "")
             content = spec.get("Content")
             if content is not None and not isinstance(content, str):
                 content = json.dumps(content)
