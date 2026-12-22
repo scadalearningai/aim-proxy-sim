@@ -97,3 +97,11 @@ def test_concurrent_requests_single_token_fetch():
 
     asyncio.run(_run())
     assert get_calls() == 1
+
+
+def test_double_slash_path_is_normalized():
+    app, _, _ = _make_mock_proxy()
+    with TestClient(app) as client:
+        r = client.get("/piwebapi//assetdatabases")
+        assert r.status_code == 200
+        assert r.json()["Path"] == "/piwebapi/assetdatabases"

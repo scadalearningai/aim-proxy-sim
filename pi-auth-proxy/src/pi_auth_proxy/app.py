@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import re
 
 import httpx
 from fastapi import FastAPI, Request, Response
@@ -89,7 +90,7 @@ def create_app(
 
         body = await request.body()
         headers = _filter_request_headers(request.headers)
-        target_path = f"/{path}" if path else "/"
+        target_path = re.sub(r"/+", "/", f"/{path}" if path else "/")
         params = list(request.query_params.multi_items())
 
         async def _forward(token: str) -> httpx.Response:
