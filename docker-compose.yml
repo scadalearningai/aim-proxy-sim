@@ -1,7 +1,6 @@
 services:
   aim-sim:
     build: ./aim-sim
-    image: aim-sim:latest
     container_name: aim-sim
     restart: unless-stopped
     ports:
@@ -12,7 +11,6 @@ services:
 
   piwebapi-sim:
     build: ./piwebapi_sim
-    image: piwebapi-sim:latest
     container_name: piwebapi-sim
     restart: unless-stopped
     ports:
@@ -28,7 +26,6 @@ services:
 
   pi-auth-proxy:
     build: ./pi-auth-proxy
-    image: pi-auth-proxy:latest
     container_name: pi-auth-proxy
     restart: unless-stopped
     ports:
