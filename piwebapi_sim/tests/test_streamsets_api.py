@@ -47,3 +47,12 @@ def test_streamset_post_partial(client, sin_webid):
     assert r.status_code == 207
     items = r.json()["Items"]
     assert items[0]["Status"] == 202 and items[1]["Status"] == 400 and items[1]["Content"]["Errors"]
+
+
+def test_streamset_plot(client, sin_webid, ramp_webid):
+    r = client.get("/piwebapi/streamsets/plot", params=[("webId", sin_webid), ("webId", ramp_webid),
+                                                        ("startTime", "*-1h"), ("endTime", "*"), ("intervals", "10")])
+    assert r.status_code == 200
+    items = r.json()["Items"]
+    assert len(items) == 2
+    assert len(items[0]["Items"]) > 0 and len(items[1]["Items"]) > 0

@@ -70,6 +70,13 @@ def interpolated(request: Request, webId: list[str] = Query(default=[]), startTi
     return _each(request, webId, data.interpolated, start, stop, step, single=False)
 
 
+@router.get("/plot")
+def plot(request: Request, webId: list[str] = Query(default=[]), startTime: str = "*-1d",
+         endTime: str = "*", intervals: int = Query(24, ge=1, le=10000)):
+    start, stop = ptime(startTime, "startTime"), ptime(endTime, "endTime")
+    return _each(request, webId, data.plot, start, stop, intervals, single=False)
+
+
 @router.post("/value")
 async def post_value(request: Request, updateOption: str = "Replace", bufferOption: str = "BufferIfPossible"):
     body = await read_json(request, list)
