@@ -7,8 +7,8 @@ services:
     ports:
       - "8443:8443"
     environment:
-      AIM_ISSUER: http://aim-sim:8443
-      AIM_TTL_SECONDS: 60
+      AIM_ISSUER: ${AIM_ISSUER:-http://aim-sim:8443}
+      AIM_TTL_SECONDS: ${AIM_TTL_SECONDS:-60}
 
   piwebapi-sim:
     build: ./piwebapi_sim
@@ -18,9 +18,9 @@ services:
     ports:
       - "8445:8445"
     environment:
-      PIWEBAPI_JWKS_URL: http://aim-sim:8443/.well-known/openid-configuration/jwks
-      PIWEBAPI_JWT_ISSUER: http://aim-sim:8443
-      PIWEBAPI_JWT_AUDIENCE: piwebapi-sim
+      PIWEBAPI_JWKS_URL: ${PIWEBAPI_JWKS_URL:-http://aim-sim:8443/.well-known/openid-configuration/jwks}
+      PIWEBAPI_JWT_ISSUER: ${PIWEBAPI_JWT_ISSUER:-http://aim-sim:8443}
+      PIWEBAPI_JWT_AUDIENCE: ${PIWEBAPI_JWT_AUDIENCE:-piwebapi-sim}
     volumes:
       - piwebapi-data:/app/data
     depends_on:
@@ -34,12 +34,12 @@ services:
     ports:
       - "8444:8444"
     environment:
-      PROXY_UPSTREAM_URL: http://piwebapi-sim:8445
-      PROXY_AIM_TOKEN_URL: http://aim-sim:8443/connect/token
-      PROXY_AIM_CLIENT_ID: grafana-proxy
-      PROXY_AIM_CLIENT_SECRET: grafana-proxy-secret
-      PROXY_AIM_SCOPE: piwebapi.read piwebapi.write
-      PROXY_REFRESH_MARGIN_SECONDS: 15
+      PROXY_UPSTREAM_URL: ${PROXY_UPSTREAM_URL:-http://piwebapi-sim:8445}
+      PROXY_AIM_TOKEN_URL: ${PROXY_AIM_TOKEN_URL:-http://aim-sim:8443/connect/token}
+      PROXY_AIM_CLIENT_ID: ${PROXY_AIM_CLIENT_ID:-grafana-proxy}
+      PROXY_AIM_CLIENT_SECRET: ${PROXY_AIM_CLIENT_SECRET:-grafana-proxy-secret}
+      PROXY_AIM_SCOPE: ${PROXY_AIM_SCOPE:-piwebapi.read piwebapi.write}
+      PROXY_REFRESH_MARGIN_SECONDS: ${PROXY_REFRESH_MARGIN_SECONDS:-15}
     depends_on:
       - aim-sim
       - piwebapi-sim
