@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from urllib.parse import urlsplit
 
@@ -14,6 +15,7 @@ from ..errors import PIError
 from ..lookup import read_json
 
 router = APIRouter(prefix="/piwebapi", tags=["Batch"], dependencies=[Depends(require_principal)])
+_log = logging.getLogger("uvicorn.error")
 
 _STEP = re.compile(r"\.?([^.\[\]]+)|\[(\d+)\]")
 FORWARD_HEADERS = ("authorization", "x-requested-with")
@@ -161,4 +163,9 @@ async def batch(request: Request):
                             "Headers": {k: v for k, v in resp.headers.items()
                                         if k.lower() in ("content-type", "location")},
                             "Content": body}
+    for rid, res in results.items():
+        if res.get("Status", 0) >= 400:
+            _log.warning("batch sub-request %s (%s) -> %s: %s",
+                         rid, reqs.get(rid, {}).get("Resource") if isinstance(reqs.get(rid), dict) else None,
+                         res["Status"], res.get("Content"))
     return JSONResponse({rid: results[rid] for rid in reqs}, status_code=207)
